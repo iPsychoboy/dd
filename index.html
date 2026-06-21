@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>    كل عام وانتي بخير دودي</title>
+    <style>
+        @font-face { font-family: 'f2'; src: url('font2.ttf'); }
+        @font-face { font-family: 'f3'; src: url('font3.otf'); }
+
+        :root {
+            --burgundy: #3d0007;
+            --cream: #f5f1e6;
+        }
+
+        /*
+        ======================================================================
+        == هذا هو المرجع الثابت لقياس الشاشة (39 وحدة عرض دائمًا)              ==
+        == بسببه: كل القيم اللي بالأسفل بوحدة rem تطلع بنفس النسبة بالظبط      ==
+        == على أي جهاز (جوال صغير / جوال كبير / تابلت) لأن 1rem = عرض الشاشة/39 ==
+        == ⚠ لا تغيّر هذا السطر أبدًا                                          ==
+        ======================================================================
+        */
+        html {
+            font-size: calc(100vw / 39);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body, html {
+            width: 100%; height: 100%;
+            background-color: var(--burgundy);
+            overflow: hidden;
+        }
+    </style>
+
+    <!--
+    ==========================================================================================
+    ===  لوحة التحكم الرئيسية (CONFIG)                                                      ===
+    ===  هنا تقدر تتحكم بكل شي: كل الكتابات + موقع/حجم كل صورة وكل نص بدون ما تروح تدور      ===
+    ===  بالكود تحت. كل قيم الموقع/الحجم بوحدة rem (مرتبطة بعرض الشاشة) عشان تثبت بكل جهاز.   ===
+    ===  لو تبي تكبر شي، كبّر رقم width / height / font-size بتاعه. لو تبي تنقله، غيّر         ===
+    ===  top / right / left / bottom.                                                        ===
+    ==========================================================================================
+    -->
+    <style>
+
+        /* ============== 1) قسم "الواجهة الرئيسية" (بارت الاعتذار) ============== */
+
+        /* -- صورة الزخرفة (الدانتيل) أعلى يمين الشاشة -- */
+        .lace-area {
+            position: absolute;
+            right: -1.3rem;
+            top: 0rem;
+            width: 36.6rem;     /* العرض */
+            height: 46.8rem;    /* الارتفاع */
+            background: url('lace_bg.png') no-repeat right top;
+            background-size: contain;
+            z-index: 1;
+        }
+
+        /* -- صورة الفتاة المتحركة (GIF) -- */
+        .lady-gif {
+            position: absolute;
+            right: 0rem;
+            top: 0.8rem;
+            width: 31.8rem;     /* العرض */
+            height: auto;
+            max-height: 19.5rem; /* أقصى ارتفاع */
+            object-fit: cover;
+            object-position: top right;
+            z-index: 2;
+        }
+
+        /* -- النص فوق صورة الفتاة المتحركة -- */
+        .gif-text {
+            position: absolute;
+            right: 1.6rem;
+            top: 20rem;
+            font-family: 'f2';
+            color: var(--burgundy);
+            font-weight: bold;
+            font-size: 1.3rem;   /* حجم الخط */
+            z-index: 3;
+            width: 30rem;        /* أقصى عرض النص (يلف بعده) */
+        }
+
+        /* -- الكتابة (النص) داخل gif-text: عدّل من هنا فقط -- */
+        /* النص الفعلي موجود بالـ HTML بالأسفل داخل <div class="gif-text"> */
+
+        /* -- صورة الفتاة الجانبية (مع الورود) -- */
+        .side-lady {
+            position: absolute;
+            right: 0rem;
+            bottom: 5.07rem;
+            width: 17.5rem;      /* العرض */
+            height: auto;
+            z-index: 2;
+        }
+
+        /* -- صندوق الظرف (صورة + كتابة تحته) -- */
+        .env-box {
+            position: absolute;
+            left: 1.6rem;
+            top: 21rem;
+            text-align: center;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .envelope-img {
+            width: 10.4rem;      /* عرض صورة الظرف */
+            height: auto;
+            animation: envFloat 3s ease-in-out infinite;
+        }
+        @keyframes envFloat {
+            0%,100% { transform: translateY(0); }
+            50%     { transform: translateY(-0.3rem); }
+        }
+        /* -- كتابة "افتحي الظرف ريمو" -- */
+        .env-label {
+            color: var(--cream);
+            font-family: 'f2';
+            font-size: 0.99rem;   /* حجم الخط */
+            margin-top: 0.4rem;
+            display: block;
+        }
+
+        /* -- منطقة الأبيات الشعرية + زر الغزال (الليلي) -- */
+        .poetry-area {
+            position: absolute;
+            left: 0rem;
+            bottom: 5.46rem;
+            z-index: 10;
+            text-align: center;
+            width: 20.5rem;      /* عرض منطقة الشعر */
+        }
+        /* -- كتابة الأبيات الشعرية -- */
+        .poetry-text {
+            font-family: 'f3';
+            color: var(--cream);
+            font-size: 1.3rem;   /* حجم خط الأبيات */
+            line-height: 2.2;
+            margin-bottom: 0.1rem;
+        }
+        /* -- زر صورة الزهرة/الغزال (يفتح بارت الكيكة) -- */
+        .lily-btn {
+            width: 5.9rem;       /* عرض صورة الزهرة */
+            height: auto;
+            cursor: pointer;
+            animation: lilyPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes lilyPulse {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.1); }
+        }
+        /* -- كتابة "اضغطي الغزال بعد الظرف" -- */
+        .lily-label {
+            color: var(--cream);
+            font-family: 'f2';
+            font-size: 0.99rem;   /* حجم الخط */
+            display: block;
+            margin-top: 0.4rem;
+        }
+
+        /* ============== 2) قسم حوارات أبل (Custom Alert) ============== */
+        .custom-alert {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 66vw;
+            max-width: 270px;
+            background: rgba(245,241,230,0.98);
+            border-radius: 14px;
+            text-align: center;
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: none;
+            padding-top: 1.95rem;
+            overflow: hidden;
+            font-family: 'f2';
+        }
+        .alert-title {
+            color: var(--burgundy);
+            font-weight: bold;
+            margin-bottom: 1.56rem;
+            font-size: 1.05rem;   /* حجم خط عنوان التنبيه */
+        }
+        .alert-btns { display: flex; border-top: 1px solid #ccc; }
+        .alert-btn {
+            flex: 1;
+            padding: 1rem 0;
+            cursor: pointer;
+            color: #007AFF;
+            font-weight: bold;
+            font-size: 0.95rem;   /* حجم خط أزرار التنبيه */
+            border-right: 1px solid #ccc;
+        }
+        .alert-btn:last-child { border-right: none; }
+        .alert-btn:active { background: rgba(0,0,0,0.07); }
+
+        /* ============== 3) قسم البتلات المتساقطة ============== */
+        #petals-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            top: -60px;
+            background: url('petal.png') no-repeat center / contain;
+            animation: petalFall linear infinite;
+            opacity: 0.88;
+        }
+        @keyframes petalFall {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+            80%  { opacity: 0.6; }
+            100% { transform: translateY(115dvh) rotate(700deg) scale(0.6); opacity: 0; }
+        }
+
+        /* ============== 4) قسم البوست كارد (رسالة الاعتذار) ============== */
+        .letter-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .postcard {
+            width: 95%;
+            height: 80dvh;
+            background: url('postcard_bg.png') no-repeat center;
+            background-size: contain;
+            position: relative;
+        }
+
+        /* -- صورة الطابع (ستامب) -- */
+        .stamp-img {
+            position: absolute;
+            top: 24.4rem;
+            right: 3rem;
+            width: 3.5rem;        /* عرض صورة الطابع */
+            height: auto;
+            z-index: 10;
+        }
+
+        /* -- كتابة زر "عودة" -- */
+        .letter-back {
+            position: absolute;
+            top: 3.5rem;
+            right: 1.95rem;
+            color: var(--burgundy);
+            font-family: 'f2';
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.7rem;    /* حجم خط زر العودة */
+        }
+        .letter-back:active { opacity: 0.6; }
+
+        /* -- كتابة عنوان الرسالة "الى أميرتي وحبيبتي ريما" -- */
+        .letter-title {
+            position: absolute;
+            top: 25rem;
+            right: 20%;
+            font-family: 'f3';
+            font-size: 1rem;      /* حجم خط العنوان */
+            color: var(--burgundy);
+            font-weight: bold;
+        }
+
+        /* -- جسم الرسالة (typewriter) -- */
+        .letter-body {
+            position: absolute;
+            top: 26.5rem;
+            left: 12%;
+            right: 12%;
+            text-align: center;
+            font-family: 'f3';
+            font-size: 1.2rem;    /* حجم خط نص الرسالة */
+            line-height: 1.5;
+            color: var(--burgundy);
+            max-height: 10.9rem;
+            overflow: hidden;
+            direction: rtl;
+        }
+        .typewriter-cursor {
+            display: inline-block;
+            width: 1.5px;
+            height: 0.9em;
+            background: var(--burgundy);
+            margin-right: 1px;
+            animation: blink 0.65s infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50%     { opacity: 0; }
+        }
+
+        /* ============== 5) قسم بارت الكيكة (مدمج من كود الميلاد) ============== */
+        .cake-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+        }
+        .cake-modal {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 80dvh;
+            background: var(--cream);
+            border: 0.6rem solid transparent;
+            border-image: url('lace_bg.png') 30 round;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        /* -- كتابة زر "عودة" داخل بارت الكيكة -- */
+        .cake-back-nav {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.8rem;
+            color: var(--burgundy);
+            font-family: 'f2';
+            font-weight: bold;
+            font-size: 2rem;   /* حجم خط زر العودة */
+            cursor: pointer;
+            z-index: 100;
+        }
+        .cake-back-nav:active { opacity: 0.6; }
+
+        .cake-flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+        }
+        /* -- صورة زخرفة يمين الكيكة -- */
+        .cake-decor-img {
+            width: 5rem;       /* العرض */
+            height: auto;
+        }
+        /* -- صورة الكيكة (الشموع) -- */
+        .cake-img {
+            width: 15rem;      /* العرض */
+            height: auto;
+        }
+        /* -- صورة الباقة الزرقاء يسار الكيكة -- */
+        .cake-blue-rose {
+            width: 7rem;      /* العرض */
+            height: auto;
+        }
+        /* -- كتابة "انفخي الشموع! / كل عام وأنتِ بخير" -- */
+        .cake-blow-txt {
+            color: var(--burgundy);
+            font-family: 'f2';
+            font-size: 2rem;    /* حجم الخط */
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- حوار "تحبني؟" (يطلع فورًا عند فتح الصفحة) -->
+<div id="alert1" class="custom-alert" style="display:block;">
+    <div class="alert-title">تحبني ؟</div>
+    <div class="alert-btns">
+        <div class="alert-btn" onclick="handleFirstAlert()">اي</div>
+        <div class="alert-btn" onclick="handleFirstAlert()">اي</div>
+    </div>
+</div>
+
+<!-- البتلات -->
+<div id="petals-container"></div>
+
+<!-- الواجهة الرئيسية -->
+<div id="mainUI" class="blur">
+    <div class="lace-area"></div>
+    <img src="lady_animated.gif" class="lady-gif" alt="">
+
+    <!-- ✏️ الكتابة فوق صورة الفتاة: عدّل النص هنا -->
+    <div class="gif-text">  زدتي عاماً ، وأنتِ في كُلِ يومٍ تزدادينَ جمالا </div>
+
+    <img src="lady_roses.png" class="side-lady" alt="">
+
+    <div class="env-box" onclick="showLetter()">
+        <img src="envelope_icon.png" class="envelope-img" alt="ظرف">
+        <!-- ✏️ كتابة تحت الظرف -->
+        <span class="env-label">   افتحي الظرف دودي</span>
+    </div>
+
+    <div class="poetry-area">
+        <!-- ✏️ الأبيات الشعرية: عدّل النص هنا -->
+        <div class="poetry-text">
+               وَهَبَ الإلهَ بِكَ الجمالا تَجَّمُلا <br>
+               حتى كأنكَ للجَمَالِ جَمالَ<br>
+               ولو كُنتِ في أيامِ يوسُفٍ لم تَكُن<br>
+               بِجَمَالِ يوسفَ تُضّرَبُ الأمثالَ
+
+        </div>
+        <!-- زر الغزال: يفتح بارت الكيكة مباشرة -->
+        <img src="white_lily.png" class="lily-btn" onclick="showCake()" alt="وردة">
+        <!-- ✏️ كتابة تحت الغزال -->
+        <span class="lily-label">اضغطيه بعد الظرف</span>
+    </div>
+</div>
+
+<!-- البوست كارد (رسالة الاعتذار) -->
+<div class="letter-overlay" id="letterUI">
+    <div class="postcard">
+        <img src="stamp.png" class="stamp-img" alt="ستامب">
+        <div class="letter-back" onclick="hideLetter()">عودة</div>
+        <!-- ✏️ عنوان الرسالة -->
+        <div class="letter-title"> الى أميرتي  دودي</div>
+        <!-- نص الرسالة يُكتب تلقائيًا (typewriter) من المتغيّر letterText بالأسفل -->
+        <div class="letter-body" id="letterBody"></div>
+    </div>
+</div>
+
+<!-- بارت الكيكة (مدمج من كود الميلاد) -->
+<div class="cake-overlay" id="cakeOverlay">
+    <div class="cake-modal">
+        <div class="cake-back-nav" onclick="hideCake()">عودة للواجهة</div>
+        <div class="cake-flex">
+            <img src="extra_photo.png" class="cake-decor-img" alt="">
+            <img src="cake_candles_on.gif" id="cakeGif" class="cake-img" alt="">
+            <img src="blue_bouquet.png" class="cake-blue-rose" alt="">
+        </div>
+        <!-- ✏️ كتابة "انفخي الشموع" / تتغيّر تلقائيًا بعد النفخ -->
+        <div class="cake-blow-txt" id="cakeStatus">انفخي الشموع !</div>
+    </div>
+</div>
+
+<!-- الموسيقى -->
+<audio id="bgMusic" src="background.mp3" loop></audio>
+<audio id="letterMusic" src="celebration_music.mp3" loop></audio>
+<audio id="cakeMusic" src="claps.mp3" loop></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+
+    /* ============================================================
+       ✏️ نص الرسالة (الموجود داخل الظرف) - عدّل من هنا
+       \n يعني سطر جديد
+       ============================================================ */
+    const letterText = `كل عام وانتي بالف خير دودي
+اخيرًا كبرتييي يالبزرر وبينبت لك زب وتصيرين رجالهه أحبك يامهندستي شهد 
+اسف على التاخير وماكان التاخير الا عشان يطلع كلشي بيرفكت وجميل مثلك تمامًا
+أحبك دودي\n\nبدر`;
+
+    /* ===== البتلات ===== */
+    function createPetals() {
+        const c = document.getElementById('petals-container');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            const s = 13 + Math.random() * 22;
+            p.style.cssText = `
+                width:${s}px; height:${s}px;
+                left:${Math.random() * 106}%;
+                animation-duration:${5 + Math.random() * 9}s;
+                animation-delay:${Math.random() * 12}s;
+                transform:rotate(${Math.floor(Math.random()*360)}deg);
+            `;
+            c.appendChild(p);
+        }
+    }
+
+    /* ===== أول حوار "تحبني؟" ===== */
+    function handleFirstAlert() {
+        document.getElementById('alert1').style.display = 'none';
+        document.getElementById('mainUI').classList.remove('blur');
+        document.getElementById('bgMusic').play().catch(()=>{});
+        createPetals();
+    }
+
+    /* ===== الظرف (رسالة الاعتذار) ===== */
+    function showLetter() {
+        // موسيقى الواجهة الرئيسية تبقى شغالة ولا تتوقف
+        document.getElementById('letterUI').style.display = 'flex';
+        confetti({ particleCount: 70, spread: 55, origin:{y:0.35}, colors:['#c9a84c','#f5f1e6','#ff8fab'] });
+        typewriterEffect();
+    }
+
+    function hideLetter() {
+        document.getElementById('letterUI').style.display = 'none';
+        document.getElementById('letterBody').innerHTML = '';
+    }
+
+    /* ===== typewriter بطيء - متوافق مع iOS ===== */
+    function typewriterEffect() {
+        const el = document.getElementById('letterBody');
+        el.innerHTML = '<span id="tw-text"></span><span class="typewriter-cursor"></span>';
+        const textEl = document.getElementById('tw-text');
+        let i = 0;
+        const speed = 55;
+
+        function type() {
+            if (i < letterText.length) {
+                i++;
+                const slice = letterText.slice(0, i);
+                textEl.innerHTML = slice
+                    .replace(/&/g,'&amp;')
+                    .replace(/</g,'&lt;')
+                    .replace(/>/g,'&gt;')
+                    .replace(/\n/g,'<br>');
+                setTimeout(type, speed);
+            } else {
+                const cur = el.querySelector('.typewriter-cursor');
+                if (cur) cur.remove();
+            }
+        }
+        type();
+    }
+
+    /* ============================================================
+       ===== بارت الكيكة (مدمج من كود الميلاد) =====
+       تسلسل الأحداث:
+       1) الضغط على الغزال -> يفتح بارت الكيكة فورًا (بدون تأكيد)
+          + توقف موسيقى الواجهة الرئيسية + يطلع "انفخي الشموع" + يشتغل المايك
+       2) عند النفخ -> تنطفي الشموع + تشتغل موسيقى الاحتفال + يبقى النص
+          "كل عام وأنتِ بخير" ظاهر إلى أن يضغط "عودة"
+       3) عند الضغط على "عودة" -> تتوقف موسيقى الاحتفال وترجع موسيقى
+          الواجهة الرئيسية تشتغل من جديد
+       ============================================================ */
+
+    let micStream = null; // نحتفظ بالمايك عشان نقدر نوقفه عند الخروج
+
+    function showCake() {
+        // 1) إيقاف موسيقى الواجهة الرئيسية
+        document.getElementById('bgMusic').pause();
+
+        // 2) إظهار بارت الكيكة فورًا
+        document.getElementById('mainUI').classList.add('blur');
+        document.getElementById('cakeOverlay').style.display = 'block';
+
+        // 3) إعادة تهيئة حالة الشموع والنص (في حال فُتح أكثر من مرة)
+        document.getElementById('cakeGif').src = 'cake_candles_on.gif';
+        document.getElementById('cakeStatus').innerText = 'انفخي الشموع !';
+
+        // 4) تشغيل المايك للاستماع للنفخة
+        startBlow();
+    }
+
+    function hideCake() {
+        // إيقاف موسيقى الاحتفال (إن كانت شغالة) وإرجاعها للبداية
+        const cakeMusic = document.getElementById('cakeMusic');
+        cakeMusic.pause();
+        cakeMusic.currentTime = 0;
+
+        // إيقاف المايك إن كان لسا شغال (لو ما نفخ وخرج)
+        if (micStream) {
+            micStream.getTracks().forEach(t => t.stop());
+            micStream = null;
+        }
+
+        // الرجوع للواجهة الرئيسية
+        document.getElementById('mainUI').classList.remove('blur');
+        document.getElementById('cakeOverlay').style.display = 'none';
+
+        // تشغيل موسيقى الواجهة الرئيسية من جديد
+        document.getElementById('bgMusic').play().catch(()=>{});
+    }
+
+    function startBlow() {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+            micStream = stream;
+            const ac = new AudioContext();
+            const analyser = ac.createAnalyser();
+            ac.createMediaStreamSource(stream).connect(analyser);
+            const data = new Uint8Array(analyser.frequencyBinCount);
+
+            function listen() {
+                // لو خرج المستخدم من بارت الكيكة، نوقف الاستماع
+                if (document.getElementById('cakeOverlay').style.display !== 'block') return;
+
+                analyser.getByteFrequencyData(data);
+                const volume = data.reduce((a, b) => a + b) / data.length;
+
+                if (volume > 50) {
+                    // تم النفخ: نطفي الشموع
+                    document.getElementById('cakeGif').src = 'cake_candles_off.gif';
+                    document.getElementById('cakeStatus').innerText = 'كل عام وأنتِ بخير';
+
+                    // تشغيل موسيقى الاحتفال (بارت موسيقى الكيكة) وتستمر إلى أن يضغط عودة
+                    const cakeMusic = document.getElementById('cakeMusic');
+                    cakeMusic.currentTime = 0;
+                    cakeMusic.play().catch(()=>{});
+
+                    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+                    // إيقاف المايك (ما عاد نحتاجه)
+                    stream.getTracks().forEach(t => t.stop());
+                    micStream = null;
+                } else {
+                    requestAnimationFrame(listen);
+                }
+            }
+            listen();
+        }).catch(()=>{ /* المايك يحتاج إذن من المستخدم */ });
+    }
+
+</script>
+</body>
+</html>
